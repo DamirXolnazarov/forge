@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0f;
+  --foreground: #e0e0e0;
+  --card: #12121a;
+  --muted: #1c1c2e;
+  --muted-foreground: #6b7280;
+  --accent: #00ff88;
+  --accent-secondary: #ff00ff;
+  --accent-tertiary: #00d4ff;
+  --accent-warm: #de7356;
+  --border: #2a2a3a;
+  --destructive: #ff3366;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jetbrains), monospace;
+  position: relative;
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+}
+
+#__next,
+main {
+  width: 100%;
+  min-width: 100%;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Circuit grid background ---------- */
+.bg-circuit {
+  background-image:
+    linear-gradient(rgba(0, 255, 136, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ---------- Scanline overlay ---------- */
+.scanline-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Chamfered corners (clip-path, not border-radius) ---------- */
+.chamfer {
+  clip-path: polygon(
+    16px 0,
+    100% 0,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    0 100%,
+    0 16px
+  );
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+/* ---------- Liquid glass surfaces ---------- */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.glass-panel {
+  background: rgba(10, 12, 20, 0.92);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 36px rgba(0, 0, 0, 0.32);
+}
+
+/* ---------- Hero logo neon wash ---------- */
+.logo-glow-shell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+}
+
+.logo-glow-shell::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  background: radial-gradient(circle at center, rgba(0, 255, 136, 0.42) 0%, rgba(0, 255, 136, 0.26) 22%, rgba(0, 255, 136, 0.12) 40%, transparent 62%);
+  filter: blur(20px);
+  z-index: 0;
+  opacity: 1;
+}
+
+.logo-glow-shell::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  background: radial-gradient(circle at center, rgba(0, 255, 136, 0.18) 0%, transparent 48%);
+  filter: blur(28px);
+  z-index: 0;
+  opacity: 0.75;
+}
+
+.logo-glow-shell > * {
+  position: relative;
+  z-index: 10;
+}
+
+/* ---------- Neon text for 'AI' in hero ---------- */
+.neon-ai {
+  color: var(--accent);
+  font-weight: 700;
+  -webkit-font-smoothing: antialiased;
+  text-shadow:
+    0 0 6px rgba(0,255,136,0.95),
+    0 0 18px rgba(0,255,136,0.6),
+    0 0 36px rgba(0,255,136,0.28);
+  transition: text-shadow 180ms ease, color 180ms ease;
+}
+
+.neon-ai::selection { background: rgba(0,255,136,0.08); }
+
+/* ---------- Agent carousel nav buttons ---------- */
+.agent-nav-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 20;
+  display: flex;
+  height: 40px;
+  width: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.agent-nav-btn:hover {
+  transform: translateY(-50%) scale(1.08);
+  filter: brightness(1.15);
+}
+
+.agent-nav-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.agent-nav-prev {
+  left: -8px;
+  transform: translateY(-50%);
+}
+
+.agent-nav-next {
+  right: -8px;
+  transform: translateY(-50%);
+}
+
+/* ---------- Apple-style pill buttons ---------- */
+.btn-glass {
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-glass:hover {
+  transform: scale(1.02);
+  filter: brightness(1.1);
+}
+
+.btn-glass:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Subtle glitch pulse (emblem / hero CTA only) ---------- */
+@keyframes glitch-pulse {
+  0%,
+  92%,
+  100% {
+    text-shadow: none;
+    transform: translate(0, 0);
+  }
+  93% {
+    text-shadow: -1px 0 var(--accent-secondary), 1px 0 var(--accent-tertiary);
+    transform: translate(-1px, 0);
+  }
+  95% {
+    text-shadow: 1px 0 var(--accent-secondary), -1px 0 var(--accent-tertiary);
+    transform: translate(1px, 0);
+  }
+  97% {
+    text-shadow: none;
+    transform: translate(0, 0);
+  }
+}
+
+.glitch-pulse {
+  animation: glitch-pulse 6s ease-in-out infinite;
+}
